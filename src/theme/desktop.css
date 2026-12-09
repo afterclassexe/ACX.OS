@@ -1,0 +1,515 @@
+@import "tailwindcss";
+:root {
+  color-scheme: dark;
+  --bg: #05070d;
+  --secondary: #0d1118;
+  --window: #121723;
+  --elevated: #171d2a;
+  --border: #2a3140;
+  --accent: #e85a24;
+  --hover: #ff6a2b;
+  --copper: #b94a1e;
+  --blue: #4a7dff;
+  --text: #f3f5f7;
+  --muted: #9aa4b2;
+  --focus: #ffc194;
+  --mono: "JetBrains Mono Variable", monospace;
+  --sans: "Geist Variable", sans-serif;
+  --space: 4px;
+  --radius: 8px;
+  --hairline: 1px;
+  --shadow: 0 16px 48px #0008;
+  --z-window: 10;
+  --z-launcher: 40;
+  --motion-fast: 120ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+a {
+  text-decoration: none;
+}
+.os {
+  min-height: 100svh;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  position: relative;
+  background: #070a0f;
+}
+.statusbar {
+  height: calc(54px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) max(2.5vw, env(safe-area-inset-right)) 0
+    max(2.5vw, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--secondary);
+  border-bottom: 1px solid var(--border);
+  z-index: 2;
+}
+.brand,
+.workspace-name,
+.status-right,
+.bar-apps,
+.dock,
+.dock button,
+.wallpaper-caption,
+.running,
+.launch-link,
+.profile-link,
+.eyebrow {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  gap: 10px;
+}
+.brand svg {
+  color: #e85a24;
+}
+.brand strong {
+  font-size: 19px;
+  letter-spacing: -0.075em;
+}
+.brand strong span {
+  color: #abb2ba;
+}
+.status-divider,
+.dock-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+}
+.workspace-name,
+.clock,
+.bar-apps,
+.wallpaper-caption,
+.running,
+.shortcuts,
+.eyebrow {
+  font-family: var(--mono);
+}
+.workspace-name,
+.bar-apps,
+.clock {
+  font-size: 12px;
+}
+.workspace-name {
+  gap: 8px;
+}
+.workspace-name i {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.status-right {
+  margin-left: auto;
+  gap: 16px;
+}
+.clock {
+  display: flex;
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.clock span {
+  color: var(--muted);
+}
+.bar-apps {
+  gap: 8px;
+  min-height: 44px;
+}
+.workspace {
+  min-height: 545px;
+  position: relative;
+  isolation: isolate;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #070a0f
+    var(--wallpaper-image, url("/wallpapers/copper-ridge.webp")) center 49% /
+    cover no-repeat;
+}
+.wallpaper-trail,
+.wallpaper-trail > div {
+  position: absolute;
+  inset: 0;
+  background-position: inherit;
+  background-size: inherit;
+  background-repeat: no-repeat;
+}
+.wallpaper-trail > div {
+  background-color: #070a0f;
+}
+.intro {
+  position: absolute;
+  left: 6.4%;
+  top: 44%;
+  transform: translateY(-50%);
+}
+.eyebrow {
+  gap: 11px;
+  color: #c9cdd1;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.orange-rule {
+  height: 2px;
+  width: 26px;
+  background: var(--accent);
+}
+h1 {
+  font-size: clamp(78px, 7.7vw, 146px);
+  line-height: 0.94;
+  letter-spacing: -0.078em;
+  margin: 23px 0 20px;
+  font-weight: 620;
+}
+h1 em {
+  font-style: normal;
+  color: #ff773f;
+}
+.identity {
+  color: #bcc3ca;
+  font-size: clamp(15px, 1.25vw, 20px);
+}
+.launch-link {
+  margin-top: 21px;
+  gap: 16px;
+  border-bottom: 1px solid #59606b;
+  padding: 5px 0;
+  font-weight: 550;
+  font-size: 14px;
+}
+.launch-link:hover,
+.profile-link:hover,
+.bar-apps:hover {
+  color: var(--hover);
+}
+.shortcuts {
+  position: absolute;
+  top: 30px;
+  right: 2.4%;
+  display: grid;
+  gap: 19px;
+}
+.shortcuts button,
+.shortcuts a {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 11px;
+  text-shadow: 0 1px 4px #000;
+}
+.tile {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 49px;
+  height: 46px;
+  border: 1px solid #49515b;
+  background: #181c22;
+  border-radius: 9px;
+  box-shadow: inset 0 1px 0 #ffffff0d;
+  color: #c4cbd3;
+}
+.tile svg {
+  width: 23px;
+  stroke-width: 1.55;
+}
+.tile.orange {
+  color: #ff945b;
+  border-color: #8e5033;
+  background: #322016;
+}
+.shortcuts :is(button, a):hover .tile {
+  border-color: var(--hover);
+  color: var(--hover);
+}
+.tile .ext {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 13px;
+  height: 13px;
+}
+.desktop-base {
+  height: calc(82px + env(safe-area-inset-bottom));
+  padding: 0 max(2.5vw, env(safe-area-inset-right)) env(safe-area-inset-bottom)
+    max(2.5vw, env(safe-area-inset-left));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background: #0b0e14;
+  border-top: 1px solid var(--border);
+}
+.wallpaper-caption,
+.running {
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.running {
+  justify-self: end;
+}
+.dock {
+  padding: 5px;
+  gap: 5px;
+  border: 1px solid #353a43;
+  border-radius: 12px;
+  background: #171b22;
+  box-shadow: 0 3px 12px #0005;
+}
+.dock button {
+  position: relative;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 520;
+}
+.dock svg {
+  width: 17px;
+}
+.dock button:hover {
+  background: #2c3038;
+}
+.dock .dock-launch {
+  background: #292d34;
+}
+.dock .dock-launch svg {
+  color: #ff955e;
+}
+.dock-about:is(.visible, .minimized):after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 14px;
+  bottom: 2px;
+  left: calc(50% - 7px);
+  background: var(--accent);
+}
+.dock-about.visible {
+  background: #33231d;
+}
+.profile {
+  padding: clamp(22px, 4vw, 45px);
+  background: var(--window);
+  line-height: 1.55;
+}
+.profile .eyebrow {
+  color: var(--muted);
+}
+.profile h2 {
+  font-size: 64px;
+  font-weight: 650;
+  letter-spacing: -0.07em;
+  line-height: 1.1;
+  margin: 15px 0 0;
+}
+.profile h2 span {
+  color: var(--accent);
+}
+.profile-id {
+  font: 13px var(--mono);
+  color: #ff986b;
+  margin: 6px 0 16px;
+}
+.profile h3 {
+  font-size: 22px;
+  font-weight: 550;
+  margin: 22px 0 8px;
+}
+.profile blockquote {
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.profile-link {
+  width: fit-content;
+  gap: 12px;
+  font-weight: 550;
+  border-bottom: 1px solid var(--accent);
+}
+@media (max-width: 720px) {
+  .statusbar {
+    gap: 12px;
+    padding-inline: max(16px, env(safe-area-inset-left))
+      max(16px, env(safe-area-inset-right));
+  }
+  .status-right {
+    gap: 12px;
+  }
+  .clock span {
+    display: none;
+  }
+  .intro {
+    left: 7%;
+    top: 36%;
+  }
+  .scene {
+    background-position: 62% center;
+  }
+  .desktop-base {
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .dock {
+    grid-column: 2;
+  }
+  .wallpaper-caption,
+  .running {
+    display: none;
+  }
+  .workspace {
+    min-height: 490px;
+  }
+  .shortcuts {
+    top: auto;
+    right: auto;
+    bottom: 24px;
+    left: 7%;
+    display: flex;
+    gap: 14px;
+    padding: 10px 14px;
+    background: #0d1118f2;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .shortcuts button,
+  .shortcuts a {
+    min-width: 64px;
+  }
+  .eyebrow {
+    font-size: 10px;
+  }
+  .intro h1 {
+    font-size: clamp(64px, 14vw, 90px);
+    margin-block: 14px;
+  }
+  .identity {
+    font-size: 14px;
+  }
+  .launch-link {
+    margin-top: 12px;
+  }
+  .dock button {
+    min-height: 44px;
+  }
+  .tile {
+    width: 44px;
+    height: 42px;
+  }
+  .desktop-base {
+    height: calc(70px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 380px) {
+  .workspace-name,
+  .brand + .status-divider {
+    display: none;
+  }
+  .workspace {
+    min-height: 450px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+@media (max-width: 760px) {
+  .workspace:has(.window-frame:not([hidden])) :is(.intro, .shortcuts) {
+    visibility: hidden;
+  }
+}
+.workspace:has(.window-frame[data-maximized="true"]:not([hidden]))
+  :is(.intro, .shortcuts) {
+  visibility: hidden;
+}
+@media (max-width: 720px) {
+  .scene {
+    background-size: auto 74%;
+    background-position: 62% bottom;
+    mask-image: linear-gradient(to bottom, transparent 22%, black 45%);
+  }
+  .intro {
+    top: 29%;
+  }
+}
+
+:root[data-motion="reduce"] {
+  --motion-fast: 0ms;
+}
+:root:not([data-accent="orange"]) .dock-about.visible {
+  background: color-mix(in srgb, var(--accent) 16%, var(--secondary));
+}
+:root:not([data-accent="orange"]) .dock-launch svg {
+  color: var(--hover);
+}
+.system-notice {
+  position: fixed;
+  z-index: 32;
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  right: 16px;
+  max-width: calc(100vw - 32px);
+  background: var(--elevated);
+  color: var(--text);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: 5px;
+  padding: 4px 6px 4px 12px;
+  box-shadow: var(--shadow);
+  font-size: 13px;
+}
+.system-notice[data-visible="false"] {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  padding: 0;
+  border: 0;
+}
+.system-notice button {
+  min-width: 42px;
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+}

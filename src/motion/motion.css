@@ -1,0 +1,215 @@
+:root {
+  --duration-feedback: 80ms;
+  --duration-exit: 150ms;
+  --duration-enter: 250ms;
+  --duration-spatial: 350ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.boot-signature {
+  --boot-orange: #e85a24;
+  --boot-hold: 1480ms;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--bg);
+}
+.boot-signature[open] {
+  display: grid;
+  place-items: center;
+}
+.boot-signature::backdrop {
+  background: transparent;
+}
+html:has(.boot-signature[open]) {
+  overflow: hidden;
+}
+.boot-center {
+  text-align: center;
+  padding: 24px;
+}
+.boot-identity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.55vw, 22px);
+}
+.boot-identity svg {
+  width: clamp(44px, 6vw, 80px);
+  height: auto;
+  color: var(--boot-orange);
+}
+.boot-identity strong {
+  font: 720 clamp(50px, 7vw, 96px)/1 var(--sans);
+  letter-spacing: -0.075em;
+}
+.boot-identity strong span {
+  color: var(--boot-orange);
+}
+.boot-tagline {
+  margin: 16px 0 0;
+  font: 450 clamp(13px, 1.4vw, 17px)/1.45 var(--mono);
+  color: var(--text);
+}
+.boot-sequence {
+  width: clamp(184px, 17vw, 216px);
+  margin: clamp(28px, 5vh, 48px) auto 0;
+}
+.boot-track {
+  height: 2px;
+  overflow: hidden;
+  background: var(--border);
+}
+.boot-track i {
+  display: block;
+  height: 100%;
+  background: var(--boot-orange);
+  transform-origin: left;
+}
+.boot-sequence span {
+  display: block;
+  margin-top: 12px;
+  font: 500 10px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+.boot-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 10px;
+  position: absolute;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  border-radius: var(--radius);
+  color: var(--muted);
+  font: 12px var(--mono);
+}
+.boot-skip:hover,
+.boot-skip:focus-visible {
+  color: var(--text);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion="system"] .boot-signature[open] {
+    animation: boot-depart var(--duration-enter) var(--ease-smooth-out)
+      var(--boot-hold) forwards;
+  }
+  .boot-identity {
+    animation: boot-arrive var(--duration-spatial) var(--ease-smooth-out) both;
+  }
+  .boot-tagline {
+    animation: boot-arrive var(--duration-spatial) var(--ease-smooth-out) 80ms
+      both;
+  }
+  .boot-track i {
+    animation: boot-progress calc(var(--boot-hold) - 180ms) linear 180ms both;
+  }
+}
+@keyframes boot-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes boot-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes boot-depart {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion="system"] .dock button svg {
+    transition:
+      translate var(--duration-feedback) var(--ease-smooth-out),
+      transform var(--duration-feedback) var(--ease-smooth-out);
+  }
+  :root[data-motion="system"]
+    :is(
+      .dock button,
+      .frame-button,
+      .folio-nav button,
+      .launcher-row,
+      .settings-pane label,
+      .window-frame
+    ) {
+    transition:
+      background-color var(--duration-exit),
+      border-color var(--duration-exit),
+      color var(--duration-exit);
+  }
+  :root[data-motion="system"] .dock-about::after {
+    animation: indicator-in var(--duration-enter) var(--ease-smooth-out);
+  }
+  :root[data-motion="system"]
+    :is(.dock button:active svg, .shortcuts :active .tile) {
+    transform: scale(0.96);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :root[data-motion="system"] .dock button:hover svg,
+    :root[data-motion="system"] .shortcuts :hover > .tile {
+      translate: 0 -2px;
+    }
+  }
+}
+@keyframes indicator-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.6);
+  }
+}
+:root[data-motion="reduce"] .dock-about::after {
+  animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion="system"] :is(.window-surface, .profile-link) {
+    transition:
+      border-color var(--duration-exit),
+      color var(--duration-exit);
+  }
+  :root[data-motion="system"]
+    :is(.workspace-name i, .orange-rule, .dock-about::after) {
+    transition: background-color var(--duration-exit);
+  }
+  :root[data-motion="system"] :is(.drag-handle svg, .dock-launch svg) {
+    transition:
+      color var(--duration-exit),
+      translate var(--duration-feedback) var(--ease-smooth-out),
+      transform var(--duration-feedback) var(--ease-smooth-out);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion="system"] .tile {
+    transition:
+      translate var(--duration-feedback) var(--ease-smooth-out),
+      transform var(--duration-feedback) var(--ease-smooth-out),
+      border-color var(--duration-exit),
+      color var(--duration-exit);
+  }
+}
+
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  transition-property: none !important;
+}

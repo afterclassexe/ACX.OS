@@ -1,0 +1,213 @@
+.folio {
+  container-type: inline-size;
+  min-height: 100%;
+  color: var(--text);
+  background: var(--window);
+}
+.folio-path {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px;
+  background: var(--secondary);
+  border-bottom: 1px solid var(--border);
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.folio-path svg:first-child,
+.folio-nav button[aria-pressed="true"] svg,
+.contact-page h2 span {
+  color: var(--hover);
+}
+.folio-layout {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr);
+}
+.folio-nav {
+  padding: 12px 8px;
+  background: var(--secondary);
+  border-right: 1px solid var(--border);
+}
+.folio-label,
+.folio-detail h3 {
+  font: 500 11px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+}
+.folio-nav .folio-label {
+  padding: 8px;
+  margin: 0;
+}
+.folio-nav button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  width: 100%;
+  padding: 7px 9px;
+  text-align: left;
+  border-left: 2px solid transparent;
+  font-size: 14px;
+  border-radius: 3px;
+}
+.folio-nav button[aria-pressed="true"] {
+  background: var(--elevated);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.folio-nav button:hover,
+.contact-page a:hover {
+  background: var(--elevated);
+}
+.folio-detail,
+.contact-page,
+.folio-empty {
+  padding: clamp(18px, 4cqw, 32px);
+}
+.folio-detail h2,
+.contact-page h2 {
+  font: 630 clamp(28px, 5cqw, 43px)/1.08 var(--sans);
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+}
+.summary,
+.contact-page p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 10px 0 18px;
+}
+.folio-detail h3 {
+  margin: 22px 0 9px;
+}
+.project-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.95;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.tech-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tech-list li {
+  font: 12px var(--mono);
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  padding: 5px 8px;
+  border-radius: 4px;
+}
+.decisions {
+  padding-left: 16px;
+  list-style: square;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.decisions li + li {
+  margin-top: 8px;
+}
+.decisions li::marker {
+  color: var(--accent);
+}
+.project-link,
+.resume-view a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin: 12px 12px 0 0;
+}
+.tool-list > div {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.tool-list dt {
+  font: 14px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+.tool-list dd,
+.contact-page small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.contact-page {
+  max-width: 640px;
+  padding: 28px;
+}
+.contact-page h2 {
+  font-size: 64px;
+}
+.contact-page .folio-label {
+  font: 500 11px var(--mono);
+}
+.contact-page .contact-identity {
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.contact-page a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 8px;
+  border-block: 1px solid var(--border);
+}
+.contact-page a > span {
+  flex: 1;
+}
+.contact-page small {
+  display: block;
+  font-family: var(--mono);
+}
+.resume-view {
+  padding: 12px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.resume-view nav {
+  padding-bottom: 12px;
+}
+.resume-view object {
+  flex: 1;
+  width: 100%;
+  min-height: 180px;
+}
+@container (max-width:550px) {
+  .folio-layout {
+    display: block;
+  }
+  .folio-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 10px 14px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .folio-nav > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+  }
+  .folio-nav .folio-label {
+    flex-basis: 100%;
+    padding: 3px 5px;
+  }
+  .folio-nav button {
+    width: auto;
+    min-height: 40px;
+  }
+  .folio-detail {
+    padding: 18px;
+  }
+  .folio-detail h2 {
+    font-size: 30px;
+  }
+}

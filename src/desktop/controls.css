@@ -1,0 +1,336 @@
+.app-launcher,
+.window-frame {
+  color: var(--text);
+  background: var(--window);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.app-launcher {
+  position: fixed;
+  inset: auto auto max(82px, env(safe-area-inset-bottom)) 50%;
+  translate: -50% 0;
+  margin: 0;
+  width: min(390px, calc(100vw - 44px));
+  max-height: calc(100dvh - 110px);
+  padding: 0;
+  overflow-y: auto;
+  border-radius: var(--radius);
+}
+.app-launcher::backdrop {
+  background: #05070d80;
+}
+.launcher-panel {
+  padding: 12px;
+}
+.launcher-heading,
+.frame-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.launcher-heading {
+  padding: 0 0 9px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.launcher-heading > svg,
+.drag-handle > svg {
+  color: var(--accent);
+}
+.launcher-heading h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.launcher-group {
+  margin: 12px 0 0;
+}
+.launcher-group h3 {
+  margin: 0;
+  padding: 4px 10px 6px;
+  color: var(--muted);
+  font: 500 11px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.launcher-group ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.launcher-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 43px;
+  padding: 5px 10px;
+  text-align: left;
+  border-radius: 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
+button.launcher-row {
+  cursor: pointer;
+  background: var(--elevated);
+}
+button.launcher-row:hover {
+  background: #222a38;
+}
+.launcher-row > span {
+  flex: 1;
+}
+.launcher-row > svg:last-child {
+  color: var(--hover);
+}
+.launcher-planned {
+  color: var(--muted);
+}
+.launcher-planned small {
+  font: 11px/1.4 var(--mono);
+}
+
+.window-frame {
+  z-index: var(--z-window);
+  position: absolute;
+  inset: auto;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  border-radius: var(--radius);
+}
+.window-frame[hidden] {
+  display: none;
+}
+.window-frame[data-active="true"] {
+  border-color: #606c7a;
+}
+.window-frame[data-maximized="true"] {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  transform: none;
+  border-radius: 0;
+}
+.frame-titlebar {
+  flex: none;
+  padding: 0 4px 0 16px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--border);
+  background: var(--elevated);
+}
+.frame-titlebar h2 {
+  margin: 0;
+  font: 500 13px/1.5 var(--mono);
+}
+.frame-actions {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+.frame-button {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  color: #c6ced7;
+  background: transparent;
+  cursor: pointer;
+}
+.frame-button:hover {
+  color: #fff;
+  background: var(--border);
+}
+.frame-close:hover {
+  background: var(--copper);
+}
+.frame-content {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.window-frame[data-maximized="true"] .frame-content {
+  flex: 1;
+}
+.frame-resize-mark {
+  pointer-events: none;
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--muted);
+  border-bottom: 1px solid var(--muted);
+}
+.window-frame[data-maximized="true"] .frame-resize-mark {
+  display: none;
+}
+.app-launcher :focus-visible,
+.window-frame :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .app-launcher {
+    inset: auto 0 0;
+    translate: none;
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - env(safe-area-inset-top) - 16px);
+    padding-bottom: env(safe-area-inset-bottom);
+    border-radius: 14px 14px 0 0;
+  }
+  .window-frame {
+    inset: 0;
+    transform: none;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border-radius: 0;
+  }
+  .frame-content {
+    flex: 1;
+  }
+  .frame-button {
+    width: 44px;
+    height: 44px;
+  }
+  .frame-maximize,
+  .frame-resize-mark {
+    display: none;
+  }
+  .launcher-row {
+    min-height: 46px;
+  }
+}
+.window-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-window);
+  pointer-events: none;
+}
+.window-frame {
+  pointer-events: auto;
+}
+.drag-handle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: stretch;
+  flex: 1;
+  min-width: 0;
+}
+.drag-handle[data-draggable="true"] {
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+.resize-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 22px;
+  height: 22px;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+.resize-handle::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--muted);
+  border-width: 0 1px 1px 0;
+}
+.geometry-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  padding: 8px;
+  background: var(--secondary);
+}
+.geometry-form label {
+  display: grid;
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.geometry-form input,
+.geometry-form button {
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  padding: 4px;
+  color: var(--text);
+}
+.geometry-form input {
+  width: 64px;
+}
+.frame-content {
+  flex: 1;
+}
+.dock-about.running::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 2px;
+  background: var(--muted);
+}
+.os:has(.window-frame:not([hidden])) {
+  height: 100dvh;
+  min-height: 0;
+}
+.os:has(.window-frame:not([hidden])) .workspace {
+  min-height: 0;
+}
+@media (max-width: 760px) {
+  .dock {
+    max-width: calc(100vw - 20px);
+    overflow-x: auto;
+  }
+  .dock button {
+    flex: none;
+  }
+  .dock:has(button:nth-of-type(3)) button {
+    padding-inline: 9px;
+  }
+  .dock:has(button:nth-of-type(3)) .dock-launch span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+  }
+}
+@media (min-width: 761px) {
+  .dock {
+    max-width: calc(100vw - 240px);
+    overflow-x: auto;
+  }
+  .dock button {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 760px) {
+  .dock:has(button:nth-of-type(4)) .dock-about:not(.visible) span {
+    display: none;
+  }
+  .dock:has(button:nth-of-type(4)) .dock-about:not(.visible) {
+    min-width: 44px;
+    justify-content: center;
+  }
+}

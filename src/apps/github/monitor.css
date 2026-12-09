@@ -1,0 +1,201 @@
+.gh-monitor {
+  container-type: inline-size;
+  min-height: 100%;
+  background: var(--window);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.gh-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 22px 14px;
+}
+.gh-avatar {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  overflow: hidden;
+}
+.gh-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gh-account {
+  flex: 1;
+  min-width: 0;
+}
+.gh-account p,
+.gh-meta,
+.gh-list-head small,
+.gh-note {
+  color: var(--muted);
+  font: 12px/1.55 var(--mono);
+}
+.gh-account h2 {
+  font-size: clamp(18px, 4cqw, 27px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+.gh-monitor a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.gh-monitor a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gh-refresh,
+.gh-more,
+.gh-toolbar select,
+.gh-toolbar label {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--secondary);
+  min-height: 38px;
+}
+.gh-refresh,
+.gh-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.gh-monitor button:hover:enabled {
+  background: var(--elevated);
+}
+.gh-monitor button:disabled {
+  color: var(--muted);
+}
+.gh-stats {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 0 22px 15px;
+}
+.gh-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.gh-stats dt {
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+.gh-stats dd {
+  font: 500 18px var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.gh-repositories {
+  border-top: 1px solid var(--border);
+  padding: 16px 22px;
+}
+.gh-list-head,
+.gh-toolbar,
+.gh-repo-title,
+.gh-meta,
+.gh-toolbar label,
+.gh-meta span {
+  display: flex;
+  align-items: center;
+}
+.gh-list-head {
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.gh-list-head h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+.gh-toolbar {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.gh-toolbar label {
+  flex: 1 1 180px;
+  gap: 8px;
+  padding: 0 10px;
+  color: var(--muted);
+}
+.gh-toolbar input {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  background: transparent;
+  color: var(--text);
+}
+.gh-toolbar select {
+  padding: 4px 8px;
+  color: var(--text);
+  font-size: 13px;
+  max-width: 100%;
+}
+.gh-repo {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.gh-repo-title {
+  gap: 7px;
+  font-weight: 570;
+}
+.gh-repo-title > svg {
+  color: var(--hover);
+  flex: none;
+}
+.gh-repo p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 4px 0;
+}
+.gh-meta {
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+.gh-meta span {
+  gap: 4px;
+}
+.gh-note,
+.gh-more {
+  margin-top: 12px;
+}
+.gh-issue {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 2px solid var(--accent);
+  background: var(--secondary);
+  font-size: 14px;
+}
+.gh-monitor > .gh-issue {
+  margin-inline: 22px;
+}
+@container (max-width:430px) {
+  .gh-header,
+  .gh-repositories {
+    padding: 14px;
+  }
+  .gh-header {
+    flex-wrap: wrap;
+  }
+  .gh-stats {
+    padding-inline: 14px;
+  }
+  .gh-toolbar select {
+    flex: 1;
+  }
+  .gh-refresh,
+  .gh-more,
+  .gh-toolbar label,
+  .gh-toolbar select {
+    min-height: 42px;
+  }
+}
