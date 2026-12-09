@@ -1,4 +1,28 @@
+# Dependencies
 node_modules/
+
+# Production build
 dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Testing
+coverage/
 test-results/
 playwright-report/
+playwright/.cache/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc
